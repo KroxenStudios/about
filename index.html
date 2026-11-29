@@ -1,64 +1,323 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta
-    name="description"
-    content="KroxenStudios is an independent software and game development studio creating original projects."
-  >
+  <meta name="description" content="KroxenStudios builds KROX, a Vulkan graphics engine, and Junkwing, a multiplayer building game for the browser.">
+  <meta name="theme-color" content="#0b0c0c">
   <title>KroxenStudios</title>
+  <link rel="icon" type="image/png" href="images/krox/tab-icon.png">
+  <link rel="apple-touch-icon" href="images/krox/touch-icon.png">
+  <meta property="og:title" content="KroxenStudios">
+  <meta property="og:description" content="Worlds you can take apart. KROX engine and Junkwing.">
+  <meta property="og:image" content="https://kroxenstudios.github.io/about/images/krox/valley-day.webp">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    {
+      let kept = null;
+      try { kept = localStorage.getItem("kroxenstudios-theme"); } catch {}
+      document.documentElement.dataset.theme =
+        kept === "canvas" || kept === "dark" ? kept : matchMedia("(prefers-color-scheme: light)").matches ? "canvas" : "dark";
+    }
+  </script>
 </head>
 <body>
-  <header>
-    <h1>KroxenStudios</h1>
-    <p>Independent software and game development</p>
+  <header class="bar">
+    <a class="brand" href="#top"><img src="images/krox/wordmark.png" alt="KroxenStudios" width="209" height="20"></a>
+    <nav aria-label="Sections">
+      <a href="#krox">KROX</a>
+      <a href="#junkwing">Junkwing</a>
+      <a href="#more">More</a>
+      <a href="https://github.com/KroxenStudios">GitHub</a>
+      <button type="button" class="flip" aria-label="Switch between dark and canvas" title="Dark / Canvas">◐</button>
+    </nav>
   </header>
 
-  <main>
-    <section aria-labelledby="about">
-      <h2 id="about">About</h2>
-      <p>
-        We are an independent software and game development studio creating
-        original projects across software, game technology, and interactive
-        entertainment. Our work combines technical experimentation with the
-        development of practical tools and playable experiences.
-      </p>
+  <main id="top">
+    <figure class="stage">
+      <div class="split" style="--cut: 24%">
+        <img id="shot-day" src="images/krox/valley-day.webp" alt="Forest valley rendered in KROX, daytime" width="1920" height="1080">
+        <img id="shot-dusk" class="over" src="images/krox/valley-dusk.webp" alt="The same valley in the evening" width="1920" height="1080">
+        <input type="range" min="0" max="100" value="24" aria-label="Compare dusk and day">
+      </div>
+      <figcaption>
+        <p>Captured in the current KROX build. Drag between evening and day.</p>
+        <div class="picks" role="group" aria-label="Scene">
+          <button type="button" data-scene="valley" aria-pressed="true">Valley</button>
+          <button type="button" data-scene="pond" aria-pressed="false">Pond</button>
+          <button type="button" data-scene="meadow" aria-pressed="false">Meadow</button>
+        </div>
+      </figcaption>
+    </figure>
+
+    <div class="intro">
+      <h1>Worlds you can take apart.</h1>
+      <p>In the KROX Engine, one click shows the code and cost behind what you see. KroxenStudios, independent from Germany.</p>
+    </div>
+
+    <section id="krox" class="project">
+      <div class="head">
+        <h2>KROX</h2>
+        <p class="state">In development · Windows · Vulkan</p>
+      </div>
+      <div class="body">
+        <p>A graphics engine for large outdoor worlds. The focus: big environments stay smooth, and the workflow stays short.</p>
+        <dl>
+          <dt>Click inspector</dt>
+          <dd>Click anything visible and see what it depends on, which code is behind it and what it costs.</dd>
+          <dt>Weather</dt>
+          <dd>Wind reacts to terrain, with downdrafts and slope winds. </dd>
+          <dt>Terrain and water</dt>
+          <dd>Water erosion, caves, roads, flowing water and waves.</dd>
+        </dl>
+        <p class="go">
+          <a class="main" href="https://kroxenstudios.github.io/KROX/">KROX website</a>
+          <a href="https://github.com/KroxenStudios/KROX">Repository</a>
+        </p>
+      </div>
     </section>
 
-    <section aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-
-      <article>
-        <h3>KROX</h3>
-        <p>
-          KROX is an experimental game engine exploring large-scale environments
-          and immersive exploration.
+    <section id="junkwing" class="project">
+      <div class="head">
+        <h2>Junkwing</h2>
+        <p class="state">Playable · Browser · Multiplayer</p>
+      </div>
+      <div class="body">
+        <p>Build a vehicle on your parking lot out of blocks, wheels, thrusters and wings. Then drive or fly it online with others. No installation.</p>
+        <p class="go">
+          <a class="main" href="https://kroxenstudios.github.io/WaitingGames/MultiplayerRoom/index.html">Play Junkwing</a>
+          <a href="https://github.com/KroxenStudios/Junkwing">Repository</a>
         </p>
-      </article>
+      </div>
+      <div class="reel" role="group" aria-roledescription="carousel" aria-label="Junkwing screenshots">
+        <div class="track" tabindex="0">
+          <figure>
+            <img src="images/junkwing/jw-blast.webp" alt="A player-built flak tank between two explosions" width="1920" height="1080" loading="lazy" draggable="false">
+            <figcaption>Things go boom</figcaption>
+          </figure>
+          <figure>
+            <img src="images/junkwing/jw-crew.webp" alt="Several players riding on the back of a player-built truck" width="1920" height="1080" loading="lazy" draggable="false">
+            <figcaption>One truck, many players</figcaption>
+          </figure>
+          <figure>
+            <img src="images/junkwing/jw-space.webp" alt="A player-built jet above the planet in space" width="1920" height="1080" loading="lazy" draggable="false">
+            <figcaption>All the way to orbit</figcaption>
+          </figure>
+          <figure>
+            <img src="images/junkwing/jw-day.webp" alt="The same jet flying over the sea in daylight" width="1920" height="1080" loading="lazy" draggable="false">
+            <figcaption>Built by players, flown by players</figcaption>
+          </figure>
+          <figure>
+            <img src="images/junkwing/jw-night.webp" alt="A player-built hot air balloon at sunset under the first stars" width="1920" height="1080" loading="lazy" draggable="false">
+            <figcaption>And on after sunset</figcaption>
+          </figure>
+        </div>
+        <div class="steer">
+          <button type="button" data-step="-1" aria-label="Previous picture">←</button>
+          <span aria-live="polite">1 / 5</span>
+          <button type="button" data-step="1" aria-label="Next picture">→</button>
+        </div>
+      </div>
+    </section>
 
-      <article>
-        <h3>WaitingGames</h3>
-        <p>WaitingGames is a collection of browser-based games.</p>
-      </article>
-
-      <article>
-        <h3>KroxAI Mini</h3>
-        <p>
-          KroxAI Mini was an open-source prototype exploring evidence-augmented
-          AI systems. Development has been discontinued, and the repository is
-          archived.
-        </p>
-      </article>
+    <section id="more" class="project">
+      <div class="head">
+        <h2>More</h2>
+      </div>
+      <ul class="rows">
+        <li>
+          <a href="https://kroxenstudios.github.io/WaitingGames/">WaitingGames</a>
+          <span>Small browser games for in between.</span>
+        </li>
+        <li>
+          <a href="https://github.com/KroxenStudios/RedirectAssist.js">RedirectAssist.js</a>
+          <span>A small redirect tool.</span>
+        </li>
+        <li>
+          <a href="https://github.com/KroxenStudios/KroxAI-Mini">KroxAI Mini</a>
+          <span>Prototype for evidence-augmented AI. Discontinued, repository archived.</span>
+        </li>
+      </ul>
     </section>
   </main>
 
+  <section id="privacy" class="sheet">
+    <a href="#top">← Back to home</a>
+    <h1>Privacy settings</h1>
+    <p>This website uses GoatCounter for visitor statistics. The following analytics data is collected:</p>
+    <ul>
+      <li><strong>Sessions:</strong> pageviews from the same visitor are grouped into a session for up to 8 hours.</li>
+      <li><strong>Country:</strong> the visitor’s country.</li>
+      <li><strong>Region:</strong> the visitor’s region, where available. The level of detail varies by country.</li>
+      <li><strong>User-Agent:</strong> the browser and operating system are derived from the User-Agent header. The header itself is not stored.</li>
+      <li><strong>Language:</strong> the visitor’s preferred language is derived from the language information sent by the browser. Only the language is stored, not the original header.</li>
+    </ul>
+    <p>GoatCounter is designed to provide privacy-friendly, cookie-free website analytics. You can opt out of analytics for this browser below. Your choice is saved in this browser.</p>
+    <button type="button" id="opt">Opt out of analytics</button>
+    <p id="opt-state" aria-live="polite"></p>
+    <p>For more information, see <a href="https://goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter’s privacy information</a>.</p>
+  </section>
+
   <footer>
-    <nav aria-label="KroxenStudios links">
-      <a href="https://youtube.com/@KroxenStudios">YouTube</a>
+    <p>© 2026 KroxenStudios</p>
+    <p>
+      <a href="mailto:KroxenStudios@proton.me">KroxenStudios@proton.me</a>
       <a href="https://github.com/KroxenStudios">GitHub</a>
-    </nav>
+      <a href="https://youtube.com/@KroxenStudios">YouTube</a>
+      <a href="#privacy">Privacy settings</a>
+    </p>
   </footer>
+
+  <aside class="notice" hidden>
+    <p>This site uses GoatCounter for visitor statistics. <a href="#privacy">Privacy settings</a></p>
+    <button type="button">Okay</button>
+  </aside>
+
+  <script>
+    {
+      const split = document.querySelector(".split");
+      const [day, dusk] = split.querySelectorAll("img");
+      const knob = split.querySelector("input");
+      const picks = [...document.querySelectorAll("[data-scene]")];
+      const says = {
+        valley: "Forest valley",
+        pond: "Pond with trees",
+        meadow: "Meadow with conifers"
+      };
+
+      knob.addEventListener("input", () => split.style.setProperty("--cut", knob.value + "%"));
+
+      for (const pick of picks) {
+        pick.addEventListener("click", () => {
+          const key = pick.dataset.scene;
+          day.src = `images/krox/${key}-day.webp`;
+          dusk.src = `images/krox/${key}-dusk.webp`;
+          day.alt = `${says[key]} rendered in KROX, daytime`;
+          dusk.alt = `${says[key]} in the evening`;
+          picks.forEach(other => other.setAttribute("aria-pressed", other === pick));
+        });
+      }
+    }
+
+    {
+      const track = document.querySelector(".track");
+      const total = track.children.length;
+      const meter = document.querySelector(".steer span");
+      const here = () => Math.round(track.scrollLeft / track.clientWidth);
+      let wanted = 0;
+      let grab = null;
+      let finger = false;
+      let rest = 0;
+
+      const settle = () => {
+        clearTimeout(rest);
+        rest = setTimeout(() => {
+          const off = Math.abs(track.scrollLeft - here() * track.clientWidth);
+          if (!finger && !grab && off > 2) glide(here());
+        }, 160);
+      };
+
+      const glide = index => {
+        wanted = (index + total) % total;
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollTo({ left: wanted * track.clientWidth, behavior: calm ? "auto" : "smooth" });
+      };
+
+      track.addEventListener("scroll", () => {
+        meter.textContent = `${here() + 1} / ${total}`;
+        if (track.classList.contains("held") && !grab && Math.abs(track.scrollLeft - wanted * track.clientWidth) < 2)
+          track.classList.remove("held");
+        settle();
+      }, { passive: true });
+
+      track.addEventListener("touchstart", () => { finger = true; }, { passive: true });
+      for (const lift of ["touchend", "touchcancel"])
+        track.addEventListener(lift, () => { finger = false; settle(); }, { passive: true });
+
+      for (const arrow of document.querySelectorAll("[data-step]"))
+        arrow.addEventListener("click", () => glide(here() + Number(arrow.dataset.step)));
+
+      track.addEventListener("keydown", event => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        glide(here() + step);
+      });
+
+      track.addEventListener("pointerdown", event => {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        grab = { x: event.clientX, from: track.scrollLeft, index: here() };
+        track.classList.add("held");
+        track.setPointerCapture(event.pointerId);
+      });
+
+      track.addEventListener("pointermove", event => {
+        if (grab) track.scrollLeft = grab.from - (event.clientX - grab.x);
+      });
+
+      const release = event => {
+        if (!grab) return;
+        const pulled = grab.x - event.clientX;
+        const push = Math.abs(pulled) > track.clientWidth * 0.12 ? Math.sign(pulled) : 0;
+        const index = Math.min(total - 1, Math.max(0, grab.index + push));
+        grab = null;
+        glide(index);
+        if (Math.abs(track.scrollLeft - index * track.clientWidth) < 2) track.classList.remove("held");
+      };
+
+      track.addEventListener("pointerup", release);
+      track.addEventListener("pointercancel", release);
+      addEventListener("resize", () => track.scrollTo({ left: wanted * track.clientWidth }));
+    }
+
+    {
+      const vault = {
+        read(key) { try { return localStorage.getItem("kroxenstudios-" + key); } catch { return null; } },
+        write(key, value) {
+          try {
+            if (value === null) localStorage.removeItem("kroxenstudios-" + key);
+            else localStorage.setItem("kroxenstudios-" + key, value);
+          } catch {}
+        }
+      };
+      const root = document.documentElement;
+      const banner = document.querySelector(".notice");
+      const opt = document.querySelector("#opt");
+      let muted = vault.read("analytics-opt-out") === "yes";
+
+      const paintOpt = () => {
+        opt.textContent = muted ? "Opt out is enabled — click to opt in" : "Opt out of analytics";
+        document.querySelector("#opt-state").textContent = muted ? "Analytics is disabled in this browser." : "";
+      };
+
+      document.querySelector(".flip").addEventListener("click", () => {
+        const next = root.dataset.theme === "canvas" ? "dark" : "canvas";
+        const apply = () => { root.dataset.theme = next; };
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (document.startViewTransition && !calm) document.startViewTransition(apply);
+        else apply();
+        vault.write("theme", next);
+      });
+
+      banner.hidden = vault.read("analytics-notice-dismissed") === "yes";
+      banner.querySelector("button").addEventListener("click", () => {
+        banner.hidden = true;
+        vault.write("analytics-notice-dismissed", "yes");
+      });
+
+      opt.addEventListener("click", () => {
+        muted = !muted;
+        vault.write("analytics-opt-out", muted ? "yes" : null);
+        paintOpt();
+      });
+      paintOpt();
+
+      if (!muted && ![navigator.doNotTrack, window.doNotTrack].some(flag => flag === "1" || flag === "yes")) {
+        const tally = Object.assign(document.createElement("script"), { async: true, src: "https://gc.zgo.at/count.js" });
+        tally.dataset.goatcounter = "https://kroxenstudios.goatcounter.com/count";
+        document.body.append(tally);
+      }
+    }
+  </script>
 </body>
 </html>
