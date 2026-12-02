@@ -11,7 +11,7 @@
   <meta property="og:title" content="KroxenStudios">
   <meta property="og:description" content="Worlds you can take apart. KROX engine and Junkwing.">
   <meta property="og:image" content="https://kroxenstudios.github.io/about/images/krox/valley-day.webp">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3c2d9ff6">
   <script>
     {
       let kept = null;
@@ -316,6 +316,47 @@
         const tally = Object.assign(document.createElement("script"), { async: true, src: "https://gc.zgo.at/count.js" });
         tally.dataset.goatcounter = "https://kroxenstudios.goatcounter.com/count";
         document.body.append(tally);
+      }
+    }
+    {
+      const still = matchMedia("(prefers-reduced-motion: reduce)");
+      if (!still.matches && "IntersectionObserver" in window && Element.prototype.animate) {
+        const parts = document.querySelectorAll(
+          ".stage, .intro > *, .head, .body > p, .body > dl, .reel, .rows > li"
+        );
+        const waiting = new Map();
+
+        const lookout = new IntersectionObserver(seen => {
+          let lag = 0;
+          for (const { target, isIntersecting } of seen) {
+            const move = waiting.get(target);
+            if (!isIntersecting || !move) continue;
+            waiting.delete(target);
+            lookout.unobserve(target);
+            move.effect.updateTiming({ delay: lag });
+            move.play();
+            lag = Math.min(lag + 110, 440);
+          }
+        }, { rootMargin: "0px 0px -7% 0px" });
+
+        for (const part of parts) {
+          const move = part.animate(
+            [{ opacity: 0, translate: "0 30px" }, { opacity: 1, translate: "0 0" }],
+            { duration: 850, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "both" }
+          );
+          move.pause();
+          move.onfinish = () => move.cancel();
+          waiting.set(part, move);
+          lookout.observe(part);
+        }
+
+        const showAll = () => {
+          lookout.disconnect();
+          waiting.forEach(move => move.cancel());
+          waiting.clear();
+        };
+        addEventListener("beforeprint", showAll);
+        still.addEventListener("change", showAll);
       }
     }
   </script>
