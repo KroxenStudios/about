@@ -11,7 +11,8 @@
   <meta property="og:title" content="KroxenStudios">
   <meta property="og:description" content="Worlds you can take apart. KROX engine and Junkwing.">
   <meta property="og:image" content="https://kroxenstudios.github.io/about/images/krox/valley-day.webp">
-  <link rel="stylesheet" href="styles.css?v=3c2d9ff6">
+  <link rel="preload" as="image" href="images/krox/wordmark.png">
+  <link rel="stylesheet" href="styles.css?v=68c962ff">
   <script>
     {
       let kept = null;
@@ -34,6 +35,11 @@
   </header>
 
   <main id="top">
+    <div class="intro">
+      <h1>Worlds you can take apart.</h1>
+      <p>In the KROX Engine, one click shows the code and cost behind what you see. KroxenStudios, independent from Germany.</p>
+    </div>
+
     <figure class="stage">
       <div class="split" style="--cut: 24%">
         <img id="shot-day" src="images/krox/valley-day.webp" alt="Forest valley rendered in KROX, daytime" width="1920" height="1080">
@@ -49,11 +55,6 @@
         </div>
       </figcaption>
     </figure>
-
-    <div class="intro">
-      <h1>Worlds you can take apart.</h1>
-      <p>In the KROX Engine, one click shows the code and cost behind what you see. KroxenStudios, independent from Germany.</p>
-    </div>
 
     <section id="krox" class="project">
       <div class="head">
@@ -187,14 +188,25 @@
 
       knob.addEventListener("input", () => split.style.setProperty("--cut", knob.value + "%"));
 
+      let latest = "valley";
+
       for (const pick of picks) {
-        pick.addEventListener("click", () => {
-          const key = pick.dataset.scene;
-          day.src = `images/krox/${key}-day.webp`;
-          dusk.src = `images/krox/${key}-dusk.webp`;
-          day.alt = `${says[key]} rendered in KROX, daytime`;
-          dusk.alt = `${says[key]} in the evening`;
+        pick.addEventListener("click", async () => {
+          const key = latest = pick.dataset.scene;
+          const paths = ["day", "dusk"].map(hour => `images/krox/${key}-${hour}.webp`);
           picks.forEach(other => other.setAttribute("aria-pressed", other === pick));
+          await Promise.allSettled(paths.map(src => Object.assign(new Image(), { src }).decode()));
+          if (key !== latest) return;
+
+          const swap = () => {
+            [day.src, dusk.src] = paths;
+            day.alt = `${says[key]} rendered in KROX, daytime`;
+            dusk.alt = `${says[key]} in the evening`;
+            return Promise.allSettled([day.decode(), dusk.decode()]);
+          };
+          const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (document.startViewTransition && !calm) document.startViewTransition(swap);
+          else swap();
         });
       }
     }
@@ -340,15 +352,30 @@
         }, { rootMargin: "0px 0px -7% 0px" });
 
         for (const part of parts) {
+          const picture = part.matches(".stage, .reel");
           const move = part.animate(
-            [{ opacity: 0, translate: "0 30px" }, { opacity: 1, translate: "0 0" }],
-            { duration: 850, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "both" }
+            [{ opacity: 0, translate: picture ? "0 14px" : "0 30px" }, { opacity: 1, translate: "0 0" }],
+            { duration: picture ? 1600 : 850, easing: picture ? "cubic-bezier(.42, 0, .5, 1)" : "cubic-bezier(.22, 1, .36, 1)", fill: "both" }
           );
           move.pause();
           move.onfinish = () => move.cancel();
           waiting.set(part, move);
-          lookout.observe(part);
         }
+
+        for (const shot of document.querySelectorAll(".split img, .track img")) {
+          if (shot.complete) continue;
+          shot.style.opacity = 0;
+          const arrive = () => {
+            shot.style.removeProperty("opacity");
+            shot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, easing: "ease-in-out" });
+          };
+          shot.decode().then(arrive, arrive);
+        }
+
+        const veil = document.getAnimations().find(a => a.animationName === "daemmern");
+        Promise.resolve(veil?.finished).catch(() => {}).then(() => {
+          for (const part of waiting.keys()) lookout.observe(part);
+        });
 
         const showAll = () => {
           lookout.disconnect();

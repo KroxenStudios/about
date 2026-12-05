@@ -152,7 +152,7 @@ nav a { text-decoration: none; color: var(--hush); }
 }
 
 .intro {
-  padding: clamp(48px, 9vw, 124px) var(--edge) clamp(40px, 7vw, 96px);
+  padding: clamp(34px, 5.5vw, 76px) var(--edge) clamp(26px, 3.6vw, 52px);
 }
 
 h1 {
@@ -471,4 +471,41 @@ html[data-theme="canvas"] .go .main:hover { background: var(--signal); color: va
 @media print {
   html[data-theme="canvas"] body::before,
   html[data-theme="canvas"] body::after { display: none; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html::before,
+  html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  html::after {
+    z-index: 20;
+    background: #000;
+    animation: daemmern 1s ease-in-out 1.5s forwards;
+  }
+
+  html::before {
+    z-index: 21;
+    background: url("images/krox/wordmark.png") center / min(360px, 66vw) auto no-repeat;
+    animation: zeichen 2.5s ease-in-out both;
+  }
+}
+
+@keyframes daemmern {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes zeichen {
+  0% { opacity: 0; }
+  20%, 60% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .7s;
 }
