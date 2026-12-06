@@ -183,6 +183,10 @@ h2 {
   letter-spacing: .015em;
 }
 
+h2 .logo { display: block; height: clamp(1.8rem, 3.4vw, 2.7rem); width: auto; }
+
+html[data-theme="canvas"] h2 .logo { filter: brightness(0) opacity(.86); }
+
 .state {
   margin: 8px 0 0;
   color: var(--signal);
