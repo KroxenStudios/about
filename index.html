@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="images/krox/touch-icon.png">
   <meta property="og:title" content="KroxenStudios">
   <meta property="og:description" content="Worlds you can take apart. KROX engine and Junkwing.">
-  <meta property="og:image" content="https://kroxenstudios.github.io/about/images/krox/valley-day.webp">
+  <meta property="og:image" content="https://kroxenstudios.github.io/about/images/krox/roadside-day.webp">
   <link rel="preload" as="image" href="images/krox/wordmark.png">
   <link rel="stylesheet" href="styles.css?v=68c962ff">
   <script>
@@ -42,14 +42,14 @@
 
     <figure class="stage">
       <div class="split" style="--cut: 24%">
-        <img id="shot-day" src="images/krox/valley-day.webp" alt="Forest valley rendered in KROX, daytime" width="1920" height="1080">
-        <img id="shot-dusk" class="over" src="images/krox/valley-dusk.webp" alt="The same valley in the evening" width="1920" height="1080">
+        <img id="shot-day" src="images/krox/roadside-day.webp" alt="Forest roadside rendered in KROX, daytime" width="1920" height="1080">
+        <img id="shot-dusk" class="over" src="images/krox/roadside-dusk.webp" alt="The same roadside in the evening" width="1920" height="1080">
         <input type="range" min="0" max="100" value="24" aria-label="Compare dusk and day">
       </div>
       <figcaption>
         <p>Captured in the current KROX build. Drag between evening and day.</p>
         <div class="picks" role="group" aria-label="Scene">
-          <button type="button" data-scene="valley" aria-pressed="true">Valley</button>
+          <button type="button" data-scene="roadside" aria-pressed="true">Roadside</button>
           <button type="button" data-scene="pond" aria-pressed="false">Pond</button>
           <button type="button" data-scene="meadow" aria-pressed="false">Meadow</button>
         </div>
@@ -181,14 +181,14 @@
       const knob = split.querySelector("input");
       const picks = [...document.querySelectorAll("[data-scene]")];
       const says = {
-        valley: "Forest valley",
+        roadside: "Roadside",
         pond: "Pond with trees",
         meadow: "Meadow with conifers"
       };
 
       knob.addEventListener("input", () => split.style.setProperty("--cut", knob.value + "%"));
 
-      let latest = "valley";
+      let latest = "roadside";
 
       for (const pick of picks) {
         pick.addEventListener("click", async () => {
