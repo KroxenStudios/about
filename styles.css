@@ -44,7 +44,7 @@ a:hover { color: var(--signal); }
   border-bottom: 1px solid var(--rule);
 }
 
-.brand { display: flex; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; }
 
 .brand img { height: 20px; width: auto; }
 
