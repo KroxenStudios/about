@@ -293,6 +293,27 @@ dd { color: var(--hush); }
 
 .steer button:hover { border-color: var(--signal); }
 
+.phones {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 320px));
+  justify-content: center;
+  gap: clamp(8px, 3vw, 40px);
+  margin-top: 16px;
+}
+
+.phones img {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+
+.phones figcaption {
+  padding-top: 10px;
+  color: var(--hush);
+  font-size: .87rem;
+}
+
 .rows {
   margin: 0;
   padding: 0;

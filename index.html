@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KroxenStudios builds KROX, a Vulkan graphics engine, and Junkwing, a multiplayer building game for the browser.">
+  <meta name="description" content="KroxenStudios builds KROX, a Vulkan graphics engine, the flight simulator JunkFS and the browser games Stepped On and Junkwing.">
   <meta name="theme-color" content="#0b0c0c">
   <title>KroxenStudios</title>
   <link rel="icon" type="image/png" href="images/krox/tab-icon.png">
   <link rel="apple-touch-icon" href="images/krox/touch-icon.png">
   <meta property="og:title" content="KroxenStudios">
-  <meta property="og:description" content="Worlds you can take apart. KROX engine and Junkwing.">
+  <meta property="og:description" content="Worlds you can take apart. KROX engine, JunkFS, Stepped On and Junkwing.">
   <meta property="og:image" content="https://kroxenstudios.github.io/about/images/krox/roadside-day.webp">
   <link rel="preload" as="image" href="images/krox/wordmark.png">
-  <link rel="stylesheet" href="styles.css?v=84c3b047">
+  <link rel="stylesheet" href="styles.css?v=41d0ee04">
   <script>
     {
       let kept = null;
@@ -27,6 +27,8 @@
     <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="28" height="28" aria-hidden="true"><rect width="180" height="180" rx="28"/><path fill="#fff" d="M37.5 27h21v53.5H65L112.5 27H137L91.5 80.5l53 72h-24L79 97.5h-6.5l-14 14v41h-21z"/></svg> <img src="images/krox/wordmark.png" alt="KroxenStudios" width="209" height="20"></a>
     <nav aria-label="Sections">
       <a href="#krox">KROX</a>
+      <a href="#junkfs">JunkFS</a>
+      <a href="#stepped-on">Stepped On</a>
       <a href="#junkwing">Junkwing</a>
       <a href="#more">More</a>
       <a href="https://github.com/KroxenStudios">GitHub</a>
@@ -75,6 +77,85 @@
           <a class="main" href="https://kroxenstudios.github.io/KROXEngine/">KROX website</a>
           <a href="https://github.com/KroxenStudios/KROXEngine">Repository</a>
         </p>
+      </div>
+    </section>
+
+    <section id="junkfs" class="project">
+      <div class="head">
+        <h2>JunkFS</h2>
+        <p class="state">In development · 1.0 on 1 February 2027 · Browser and Windows</p>
+      </div>
+      <div class="body">
+        <p>A flight simulator for weak PCs. Airliners, bush planes and things made of scrap, over real terrain almost anywhere on earth.</p>
+        <dl>
+          <dt>Build it</dt>
+          <dd>Put a plane together from scrap, research new parts and expand your own airfields.</dd>
+          <dt>Fly it</dt>
+          <dd>Cold and dark start, autopilot, radio and ATC, jetway and pushback.</dd>
+          <dt>Break it</dt>
+          <dd>Crashes with fire, smoke and debris.</dd>
+        </dl>
+      </div>
+      <div class="reel" role="group" aria-roledescription="carousel" aria-label="JunkFS screenshots">
+        <div class="track" tabindex="0">
+          <figure>
+            <img src="images/junkfs/jfs-cruise.webp" alt="A self-built jet above mountains and clouds" width="1920" height="1080" loading="lazy" draggable="false">
+            <figcaption>Over real terrain</figcaption>
+          </figure>
+          <figure>
+            <img src="images/junkfs/jfs-dusk.webp" alt="A large airliner above the clouds in the evening sun" width="1920" height="1080" loading="lazy" draggable="false">
+            <figcaption>From bush plane to airliner</figcaption>
+          </figure>
+          <figure>
+            <img src="images/junkfs/jfs-scrap.webp" alt="A plane made of a bathtub, bicycle wheels and corrugated iron on a runway" width="1920" height="1080" loading="lazy" draggable="false">
+            <figcaption>Or a bathtub with wings</figcaption>
+          </figure>
+          <figure>
+            <img src="images/junkfs/jfs-crash.webp" alt="An airliner breaking apart in an explosion" width="1920" height="1080" loading="lazy" draggable="false">
+            <figcaption>And when it goes wrong</figcaption>
+          </figure>
+        </div>
+        <div class="steer">
+          <button type="button" data-step="-1" aria-label="Previous picture">←</button>
+          <span aria-live="polite">1 / 4</span>
+          <button type="button" data-step="1" aria-label="Next picture">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="stepped-on" class="project">
+      <div class="head">
+        <h2>Stepped On</h2>
+        <p class="state">Playable · Browser · Phone and PC</p>
+      </div>
+      <div class="body">
+        <p>Every death leaves a body. Every body is a step. A climbing game where the crowd builds the way up by falling.</p>
+        <dl>
+          <dt>Daily tower</dt>
+          <dd>The same tower for everyone, fresh at midnight.</dd>
+          <dt>More towers</dt>
+          <dd>Four permanent ones and an endless one, with best times and heights on the board.</dd>
+          <dt>Together</dt>
+          <dd>Watch other climbers live, chat or spectate.</dd>
+        </dl>
+        <p class="go">
+          <a class="main" href="https://kroxenstudios.github.io/stepped-on">Play Stepped On</a>
+          <a href="https://github.com/KroxenStudios/stepped-on">Repository</a>
+        </p>
+      </div>
+      <div class="phones">
+          <figure>
+            <img src="images/steppedon/so-menu.webp" alt="Stepped On menu with the tower of the day and five more towers" width="780" height="1520" loading="lazy" draggable="false">
+            <figcaption>A new tower every day</figcaption>
+          </figure>
+          <figure>
+            <img src="images/steppedon/so-tower.webp" alt="A small cube at the foot of a tower with flags and moving platforms" width="780" height="1520" loading="lazy" draggable="false">
+            <figcaption>Drag, release, jump</figcaption>
+          </figure>
+          <figure>
+            <img src="images/steppedon/so-cookie.webp" alt="The Cookie Factory tower" width="780" height="1520" loading="lazy" draggable="false">
+            <figcaption>Permanent towers with their own rules</figcaption>
+          </figure>
       </div>
     </section>
 
@@ -133,10 +214,6 @@
         <li>
           <a href="https://kroxenstudios.github.io/KroxAI">KroxAI</a>
           <span>AI Prototype</span>
-        </li>
-        <li>
-          <a href="https://kroxenstudios.github.io/stepped-on">Stepped On</a>
-          <span>2D Platformer Browser Game</span>
         </li>
       </ul>
     </section>
@@ -211,10 +288,10 @@
       }
     }
 
-    {
-      const track = document.querySelector(".track");
+    for (const reel of document.querySelectorAll(".reel")) {
+      const track = reel.querySelector(".track");
       const total = track.children.length;
-      const meter = document.querySelector(".steer span");
+      const meter = reel.querySelector(".steer span");
       const here = () => Math.round(track.scrollLeft / track.clientWidth);
       let wanted = 0;
       let grab = null;
@@ -246,7 +323,7 @@
       for (const lift of ["touchend", "touchcancel"])
         track.addEventListener(lift, () => { finger = false; settle(); }, { passive: true });
 
-      for (const arrow of document.querySelectorAll("[data-step]"))
+      for (const arrow of reel.querySelectorAll("[data-step]"))
         arrow.addEventListener("click", () => glide(here() + Number(arrow.dataset.step)));
 
       track.addEventListener("keydown", event => {
@@ -334,7 +411,7 @@
       const still = matchMedia("(prefers-reduced-motion: reduce)");
       if (!still.matches && "IntersectionObserver" in window && Element.prototype.animate) {
         const parts = document.querySelectorAll(
-          ".stage, .intro > *, .head, .body > p, .body > dl, .reel, .rows > li"
+          ".stage, .intro > *, .head, .body > p, .body > dl, .reel, .phones, .rows > li"
         );
         const waiting = new Map();
 
@@ -352,7 +429,7 @@
         }, { rootMargin: "0px 0px -7% 0px" });
 
         for (const part of parts) {
-          const picture = part.matches(".stage, .reel");
+          const picture = part.matches(".stage, .reel, .phones");
           const move = part.animate(
             [{ opacity: 0, translate: picture ? "0 14px" : "0 30px" }, { opacity: 1, translate: "0 0" }],
             { duration: picture ? 1600 : 850, easing: picture ? "cubic-bezier(.42, 0, .5, 1)" : "cubic-bezier(.22, 1, .36, 1)", fill: "both" }
@@ -362,7 +439,7 @@
           waiting.set(part, move);
         }
 
-        for (const shot of document.querySelectorAll(".split img, .track img")) {
+        for (const shot of document.querySelectorAll(".split img, .track img, .phones img")) {
           if (shot.complete) continue;
           shot.style.opacity = 0;
           const arrive = () => {
